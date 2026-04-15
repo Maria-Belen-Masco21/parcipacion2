@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Listado de Personas</h1>
+
+<div class="d-flex justify-content-end">
+    <a href="/create" class="btn btn-success mb-3">+ Nuevo registro</a>
+</div>
+
+<table class="table table-striped table-hover table-bordered shadow">
+    
+    <thead class="table-dark text-center">
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Fecha Nac</th>
+            <th colspan="2">Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody class="text-center">
+        {% for item in personas %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.telefono }}</td>
+            <td>{{ item.fecha_nac }}</td>
+            <td>
+                <a href="/edit/{{ item.id }}" class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+            </td>
+            <td>
+                <a href="/delete/{{ item.id }}" 
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Está seguro?')">
+                   Eliminar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}
